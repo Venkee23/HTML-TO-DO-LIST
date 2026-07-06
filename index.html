@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.css"> -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a  href="#" class="navbar-brand">
+                    <img src="logo.png" alt="Logo">
+                </a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div id="collapse1" class="collapse navbar-collapse">
+                    <div class="navbar-nav ms-auto">
+                    </div>
+                </div> 
+            </div>
+    </nav>
+    <div class="container p-4">
+        <div class="m-2">
+            <button type="button" class="btn btn-outline-primary" onclick="showAddTaskModal()">Add Task</button>
+        </div>
+        <div class="d-flex justify-content-center">
+            <div class="col-sm-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table">
+                            <thead class="text-center">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Task/Description</th>
+                                    <th>Responsible</th>
+                                    <th>ETA</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center" id="taskTableBody">
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addTaskModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true" aria-labelledby="addTaskModalLabel">
+        <form id="taskInputForm">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Task</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-1">
+                            <label for="addTaskTextArea" class="form-label">Task/Description</label>
+                            <textarea class="form-control" name="addTasktextArea" id="editTaskTextArea" placeholder="Add your Task/Description" rows="4"></textarea>
+                        </div>
+                        <div class="mb-1">
+                            <label for="addResponsiblePerson" class="form-label">Responsible</label>
+                            <input type="text" class="form-control" name="addTaskResponsiblePerson" id="editTaskResponsiblePerson" placeholder="Add Responsible Person's Name">
+                        </div>
+                        <div class="mb-1">
+                            <label for="addTaskResponsible" class="form-label">ETA</label>
+                            <input type="datetime-local" class="form-control" name="taskETA" id="addETA" placeholder="Click to Add time">
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-success" onclick="addTask()">Add Task</button>
+                    </div> 
+                </div>
+            </div>
+        </form>
+    </div>
+
+     <div class="modal fade" id="updateTaskModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true" aria-labelledby="updateTaskModalLabel">
+        <form id="taskUpdateForm">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Task</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-1">
+                            <label for="editTaskTextArea" class="form-label">Task/Description</label>
+                            <textarea class="form-control" name="addTasktextArea" id="editTaskTextArea" placeholder="Add your Task/Description" rows="4"></textarea>
+                        </div>
+                        <div class="mb-1">
+                            <label for="addResponsiblePerson" class="form-label">Responsible</label>
+                            <input type="text" class="form-control" name="addTaskResponsiblePerson" id="editTaskResponsiblePerson" placeholder="Add Responsible Person's Name">
+                        </div>
+                        <div class="mb-1">
+                            <label for="addTaskResponsible" class="form-label">ETA</label>
+                            <input type="datetime-local" class="form-control" name="taskETA" id="editETA" placeholder="Click to Add time">
+                        </div>
+                        <input type="hidden" id="editIndex" name="taskIndex">
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-success" onclick="updateTask()">Edit Task</button>
+                    </div> 
+                </div>
+            </div>
+        </form>
+    </div>
+     <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js" integrity="sha512-2rNj2KJ+D8s1ceNasTIex6z4HWyOnEYLVC3FigGOmyQCZc2eBXKgOxQmo3oKLHyfcj53uz4QMsRCWNbLd32Q1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- <script src="bootstrap-5.3.8-dist/js/bootstrap.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        createHtmlfromStorage();
+        function showAddTaskModal(){
+            $("#addTaskModal").modal('show');
+        }
+        function addTask(){
+            $("#addTaskModal").modal('hide');
+            var dataArr=$("#taskInputForm").serializeArray();
+            var taskObject=new Object();
+            var storageObjectArr=[];
+            var storageObject=localStorage.getItem("taskStorage");
+            for(var i in dataArr){
+                var name=dataArr[i]['name'];
+                var value=dataArr[i]['value'];
+                taskObject[name]=value;
+            }
+            if(storageObject !=null && storageObject!=undefined && storageObject!=''){
+                storageObjectArr=JSON.parse(storageObject);
+                storageObjectArr.push(taskObject);
+            }
+            else{
+                storageObjectArr.push(taskObject);
+            }
+            localStorage.setItem('taskStorage',JSON.stringify(storageObjectArr));
+            createHtmlfromStorage();
+            $("#taskInputForm").trigger('reset');
+        }
+        function createHtmlfromStorage(){
+            var storageObjectArr=[];
+            var storageObject=localStorage.getItem("taskStorage");
+            var storageObjectArr=JSON.parse(storageObject);
+            var html='';
+            console.log(storageObjectArr);
+            if(storageObject !=null && storageObject!=undefined && storageObject!=''){
+                if(storageObjectArr && storageObjectArr.length >0){
+                        for(let i in storageObjectArr){
+                        html+='<tr>'
+                            + '<td>' + (parseInt(i)+1) + '</td>'
+                            + '<td>' + storageObjectArr[i].addTasktextArea + '</td>'
+                            + '<td>' + storageObjectArr[i].addTaskResponsiblePerson + '</td>'
+                            + '<td>' + storageObjectArr[i].taskETA + '</td>'
+                            + '<td><i class="bi bi-check-circle-fill" onclick=markAsDone('+i+')></i> <i class="bi bi-pencil-square" onclick="editTask('+i+')"></i></td>'
+                            + '</tr>';
+                    }
+                }
+                else{
+                    html='<tr><td colspan="5">No Tasks Added yet</td></tr>'
+                }
+            }
+            $("#taskTableBody").html(html);
+        }
+
+        function markAsDone(index){
+            var storageObjectArr=[];
+            var storageObject=localStorage.getItem("taskStorage");
+            if(storageObject !=null && storageObject!=undefined && storageObject!=''){
+                storageObjectArr=JSON.parse(storageObject);
+                storageObjectArr.splice(index,1);
+            }
+            localStorage.setItem('taskStorage',JSON.stringify(storageObjectArr));
+            createHtmlfromStorage();
+
+        }
+        function editTask(index){
+            var storageObjectArr=[];
+            var storageObject=localStorage.getItem("taskStorage");
+            if(storageObject !=null && storageObject!=undefined && storageObject!=''){
+                storageObjectArr=JSON.parse(storageObject);
+                $("#editTaskTextArea").val(storageObjectArr[index]['addTasktextArea']);
+                $("#editTaskResponsiblePerson").val(storageObjectArr[index]['addTaskResponsiblePerson']);
+                $("#editETA").val(storageObjectArr[index]['taskETA']);
+                $("#editIndex").val(index);
+                $("#updateTaskModal").modal('show');
+            }
+
+        }
+        function updateTask(){
+             $("#updateTaskModal").modal('hide');
+            var dataArr=$("#taskUpdateForm").serializeArray();
+            var taskObject=new Object();
+            var storageObjectArr=[];
+            var storageObject=localStorage.getItem("taskStorage");
+            for(var i in dataArr){
+                var name=dataArr[i]['name'];
+                var value=dataArr[i]['value'];
+                taskObject[name]=value;
+            }
+            if(storageObject !=null && storageObject!=undefined && storageObject!=''){
+                storageObjectArr=JSON.parse(storageObject);
+                storageObjectArr[taskObject['taskIndex']]=taskObject;
+            }
+            localStorage.setItem('taskStorage',JSON.stringify(storageObjectArr));
+            createHtmlfromStorage();
+        }
+
+    </script>
+</body>
+</html>
